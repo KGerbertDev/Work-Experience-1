@@ -5,11 +5,24 @@ const { sendToSupport } = require('./support');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
 app.post('/contact', (req, res) => {
+  
+  if (req.body.website) {
+    console.log('Dropped: honeypot');
+    return res.json({ ok: true });
+  }
+  const loadedAt = Number(req.body.formLoadedAt);
+  const elapsed = Date.now() - loadedAt;
+
+  if (!loadedAt || elapsed < 3000) {
+    console.log('Dropped: too fast or missing time');
+    return res.json({ ok: true });
+  }
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();
