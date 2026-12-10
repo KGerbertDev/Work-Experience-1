@@ -799,19 +799,6 @@ img {
   }
 }
 
-@media (max-width: 1000px) {
-  .hero-inner {
-    flex-direction: column;
-  }
-  .hero-media {
-    order: -1;
-    width: 100%;
-  }
-  .hero-text {
-    width: 100%;
-  }
-}
-
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -821,14 +808,7 @@ img {
     font-size: 30px;
   }
 
-  .hero-inner {
-    flex-direction: column;
-  }
 
-  .hero-text,
-  .hero-media {
-    width: 100%;
-  }
 
   .section {
     padding: 64px 0;
