@@ -754,6 +754,10 @@ img {
   margin-top: 48px;
   padding-top: 24px;
 }
+.hp-field {
+  position: absolute;
+  left: -9999px;
+}
 
 @media (max-width: 768px) {
   h1 {
